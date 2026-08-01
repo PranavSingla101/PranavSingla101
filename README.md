@@ -1,16 +1,20 @@
-## Hi there 👋
+👋 Hi, I'm Pranav Singla
 
-<!--
-**PranavSingla101/PranavSingla101** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+🚀 AI Engineer & Automation Developer
 
-Here are some ideas to get you started:
+Currently Building
+• Relay - Voice AI Browser Agent
+• AI Interview Agent
+• n8n + MCP Automations
+• RAG Systems
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+Tech Stack
+Python • FastAPI • Next.js • TypeScript
+OpenAI • Claude • Gemini • n8n • Docker
+
+GitHub Stats
+
+Pinned Projects
+
+Contact
+LinkedIn | Portfolio | X
