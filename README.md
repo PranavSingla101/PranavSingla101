@@ -2,10 +2,9 @@
 
 # Pranav Singla
 
-**AI enthusiast**
+**AI x DEV**
 
-I build Agents, AI Automation Workflows, and the occasional rabbit hole.<br>
-Currently on **Relay** -> a voice-driven browser agent.
+Building things, breaking things, learning..
 
 <br>
 
