@@ -1,20 +1,10 @@
-👋 Hi, I'm Pranav Singla
+### Pranav Singla &nbsp;·&nbsp; *AI enthusiast*
 
-🚀 AI Engineer & Automation Developer
+I build Agents, AI Automation Workflows, and the occasional rabbit hole.  
+Currently on **Relay** — a voice-driven browser agent.
 
-Currently Building
-• Relay - Voice AI Browser Agent
-• AI Interview Agent
-• n8n + MCP Automations
-• RAG Systems
+`Python` · `TypeScript` · `FastAPI` · `Next.js` · `React` · `Node.js` · `PostgreSQL`  
+`OpenAI` · `Claude` · `Gemini` · `MCP` · `RAG` · `LangChain` · `Playwright`  
+`n8n` · `Docker` · `Git` · `Supabase`
 
-Tech Stack
-Python • FastAPI • Next.js • TypeScript
-OpenAI • Claude • Gemini • n8n • Docker
-
-GitHub Stats
-
-Pinned Projects
-
-Contact
-LinkedIn | Portfolio | X
+[LinkedIn](https://www.linkedin.com/in/pranavsingla202/) · [Portfolio](https://pranavsingla202.vercel.app) · [X](https://x.com/pranavtheaiguy)
