@@ -10,12 +10,10 @@ WIDTH, HEIGHT, SPLIT = 270, 282, 170
 # The skyline's two ground directions, as unit steps.
 U, V = (0.979, 0.203), (-0.825, 0.565)
 PANEL = {"dark": {"card": "#12171e", "inset": "#0d1117", "line": "#30363d", "on": "#0d1117",
-             "body": "#59626d", "key": "#2b323b"},
+             "edge": "#59626d", "body": "#59626d", "key": "#2b323b"},
          "light": {"card": "#fbfaf8", "inset": "#ffffff", "line": "#d1d9e0", "on": "#ffffff",
-              "body": "#c3cad2", "key": "#8a949f"}}
+              "edge": "#b4bdc7", "body": "#c3cad2", "key": "#8a949f"}}
 
-# Which of the 63 held-out cases light up. The count is real, the positions are not.
-WRONG = {4, 11, 19, 26, 33, 41, 48, 59}
 # Option scores from Groundwork's example mission.
 OPTIONS = [("Hold", 59), ("Build", 71), ("Pilot", 80)]
 
@@ -72,14 +70,30 @@ def localsmith(c):
 
 
 def refundtrail(c):
-    """The headline result: wrong refunds on 63 held-out cases, v0 against v1."""
-    def plate(o, wrong):
-        cells = [(n % 9 * 8.8, n // 9 * 7.8, n in wrong) for n in range(63)]
-        return ("".join(tile(o, u, v, 6.9, c["floor"]) for u, v, _ in cells)
-                + "".join(block(o, u, v, 6.9, 6.9, 38, c["ramp"][2], cls="g") for u, v, hit in cells if hit))
-    return (
-        plate((58, 78), WRONG) + text(74, 150, "rules in prompt", "m", "middle")
-        + plate((184, 78), set()) + text(200, 150, "rules in code", "m", "middle"))
+    """A returned parcel and its refund ticket, with the fee worked out and approved."""
+    o, w, d, h = (60, 108), 64, 46, 46
+    color, dark = c["ramp"][2], c["on"]
+    tape = path(at(o, 25, 0, h), at(o, 39, 0, h), at(o, 39, d, h), at(o, 25, d, h))
+    x, y = at(o, 0, d, h)
+    parcel = (
+        block(o, 0, 0, w, d, h, color)
+        + f'<path d="{tape}" fill="{c["ramp"][1]}"/>'
+        f'<g transform="matrix({U[0]} {U[1]} 0 1 {x:.1f} {y:.1f})">'
+        f'<path d="M25 0h14v11h-14z" fill="{shade(c["ramp"][1], .78)}"/>'
+        f'<path d="M27 17l-8 7 8 7M20 24h18a6 6 0 0 1 0 12h-7" fill="none" stroke="{dark}" '
+        f'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    rw, rh = 116, 116
+    teeth = "".join(f"l-{rw / 16:g} {5 if i % 2 == 0 else -5}" for i in range(16))
+    ticket = (
+        f'<g transform="matrix({U[0]} {U[1]} 0 1 136 13)">'
+        f'<path d="M4 0H{rw - 4}a4 4 0 0 1 4 4V{rh}{teeth}V4a4 4 0 0 1 4-4z" fill="{c["inset"]}" stroke="{c["edge"]}" stroke-width="1.5"/>'
+        + text(12, 21, "Refund", "i b") + text(12, 42, "Headphones") + text(rw - 12, 42, "$80", "m", "end")
+        + text(12, 58, "10% fee") + text(rw - 12, 58, "-$8", "m", "end")
+        + f'<path d="M12 68H{rw - 12}" stroke="{c["edge"]}" stroke-dasharray="3 3"/>'
+        + f'<text class="i b" x="12" y="91" style="font-size:19px">$72</text>'
+        f'<circle class="a" cx="{rw - 24}" cy="86" r="12" fill="{color}"/>'
+        + tick(rw - 29.5, 86, dark, 1.3) + "</g>")
+    return ticket + parcel
 
 
 def groundwork(c):
