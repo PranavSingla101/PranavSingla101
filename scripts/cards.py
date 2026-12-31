@@ -74,14 +74,12 @@ def localsmith(c):
 def refundtrail(c):
     """The headline result: wrong refunds on 63 held-out cases, v0 against v1."""
     def plate(o, wrong):
-        cells = [(n % 9 * 8.6, n // 9 * 7.4, n in wrong) for n in range(63)]
-        return ("".join(tile(o, u, v, 6.6, c["floor"]) for u, v, _ in cells)
-                + "".join(block(o, u, v, 6.6, 6.6, 25, c["ramp"][2], cls="g") for u, v, hit in cells if hit))
+        cells = [(n % 9 * 8.8, n // 9 * 7.8, n in wrong) for n in range(63)]
+        return ("".join(tile(o, u, v, 6.9, c["floor"]) for u, v, _ in cells)
+                + "".join(block(o, u, v, 6.9, 6.9, 38, c["ramp"][2], cls="g") for u, v, hit in cells if hit))
     return (
-        text(20, 38, str(len(WRONG)), "big") + text(20, 55, "wrong refunds")
-        + plate((62, 95), WRONG) + text(20, 156, "rules in prompt")
-        + text(150, 38, "0", "big") + tick(170, 31, c["ramp"][2], 1.6) + text(150, 55, "wrong refunds")
-        + plate((190, 95), set()) + text(150, 156, "rules in code"))
+        plate((58, 78), WRONG) + text(74, 150, "rules in prompt", "m", "middle")
+        + plate((184, 78), set()) + text(200, 150, "rules in code", "m", "middle"))
 
 
 def groundwork(c):
@@ -116,9 +114,8 @@ def draw(name, theme):
 <style>
 text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;fill:{c["muted"]}}}
 .i{{fill:{c["ink"]}}}
-.b,.on,.big,.h{{font-weight:700}}
+.b,.on,.h{{font-weight:700}}
 .on{{fill:{c["on"]}}}
-.big{{font-size:26px;fill:{c["ink"]}}}
 .h{{font-size:17px;fill:{c["ink"]}}}
 .d{{font-size:13px}}
 .o{{font-size:12px;fill:{c["ramp"][2]}}}

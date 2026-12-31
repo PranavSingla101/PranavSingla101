@@ -2,9 +2,8 @@
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;fill:#9198a1}
 .i{fill:#f0f6fc}
-.b,.on,.big,.h{font-weight:700}
+.b,.on,.h{font-weight:700}
 .on{fill:#0d1117}
-.big{font-size:26px;fill:#f0f6fc}
 .h{font-size:17px;fill:#f0f6fc}
 .d{font-size:13px}
 .o{font-size:12px;fill:#ee7a23}
