@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Pranav Singla. AI Agents, Local AI, AI Evals, Harness Engineering, GTM Workflows. A graph of my GitHub contributions over the last year.">
+  <img src="assets/banner-light.svg" width="100%" alt="Pranav Singla. AI Agents, Local AI, AI Evals, Harness Engineering, GTM Workflows. A 3D skyline of my GitHub contributions over the last year.">
 </picture>
 
 <table>
